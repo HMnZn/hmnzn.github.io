@@ -56,3 +56,25 @@ colorPreference.addEventListener("change", event => {
   if (themeOverride === undefined) showTheme(event.matches);
 });
 window.addEventListener("hashchange", markSection);
+
+const gallery = document.querySelector(".gallery");
+const certificates = Array.from(gallery.querySelectorAll("figure"));
+const controls = gallery.querySelector(".gallery-controls");
+const count = gallery.querySelector(".gallery-count");
+let currentCertificate = 0;
+
+function showCertificate() {
+  certificates.forEach((certificate, index) => {
+    certificate.hidden = index !== currentCertificate;
+  });
+  count.textContent = (currentCertificate + 1) + " / " + certificates.length;
+}
+
+controls.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    currentCertificate = (currentCertificate + Number(button.dataset.step) + certificates.length) % certificates.length;
+    showCertificate();
+  });
+});
+showCertificate();
+controls.hidden = false;

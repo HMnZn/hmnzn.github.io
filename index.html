@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://hmnzn.github.io/">
   <title>秦孟鑫 · 个人主页 | Mengxin Qin</title>
   <link rel="canonical" href="https://hmnzn.github.io/">
-  <link rel="icon" href="assets/portrait.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/monogram.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/preferences.js" defer></script>
 </head>
@@ -20,7 +20,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">
-        <img class="avatar" src="assets/portrait.jpg" alt="" width="36" height="36">
+        <img class="avatar" src="assets/monogram.png" alt="" width="36" height="36">
         <span lang="zh-CN">秦孟鑫</span><span lang="en">Mengxin Qin</span>
         <span class="chip"><span lang="zh-CN">主页</span><span lang="en">Home</span></span>
       </a>
@@ -28,6 +28,7 @@
         <a href="#about"><span lang="zh-CN">关于我</span><span lang="en">About</span></a>
         <a href="#interests"><span lang="zh-CN">研究兴趣</span><span lang="en">Interests</span></a>
         <a href="#research"><span lang="zh-CN">学术研究</span><span lang="en">Research</span></a>
+        <a href="#patents"><span lang="zh-CN">专利/软著</span><span lang="en">Patents &amp; Software</span></a>
         <a href="#awards"><span lang="zh-CN">获奖</span><span lang="en">Honors</span></a>
         <button class="chip" id="language" type="button" aria-label="Switch to English" hidden>EN</button>
         <button class="theme" id="theme" type="button" aria-pressed="false" hidden><span aria-hidden="true">☾</span><span lang="zh-CN">深色主题</span><span lang="en">Dark theme</span></button>
@@ -37,7 +38,7 @@
 
   <div class="wrap layout">
     <aside class="card profile">
-      <img class="portrait" src="assets/portrait.jpg" alt="" width="168" height="168">
+      <img class="portrait" src="assets/monogram.png" alt="" width="168" height="168">
       <h1><span lang="zh-CN">秦孟鑫</span><span lang="en">Mengxin Qin</span></h1>
       <p class="alternate"><span lang="zh-CN"><bdi lang="en-US">Mengxin Qin</bdi></span><span lang="en"><bdi lang="zh">秦孟鑫</bdi></span></p>
       <p class="muted"><span lang="zh-CN">硕士研究生 · 西安电子科技大学</span><span lang="en">Master’s student · Xidian University</span></p>
@@ -53,8 +54,8 @@
         <ul class="education">
           <li>
             <img src="assets/xidian.webp" alt="" width="28" height="28">
-            <span lang="zh-CN"><strong>硕士</strong> · 西安电子科技大学 · 电子科学与技术 · 2025.09 至今</span>
-            <span lang="en"><strong>Master’s</strong> · Xidian University · Electronic Science and Technology · Sep 2025–Present</span>
+            <span lang="zh-CN"><strong>硕士（保送）</strong> · 西安电子科技大学 · 电子科学与技术 · 2025.09 – 2028.06（预计）</span>
+            <span lang="en"><strong>Master’s (recommended admission)</strong> · Xidian University · Electronic Science and Technology · Sep 2025–Jun 2028 (expected)</span>
           </li>
           <li>
             <img src="assets/xidian.webp" alt="" width="28" height="28">
@@ -72,25 +73,49 @@
       <section class="card section" id="research">
         <h2><span lang="zh-CN">学术研究</span><span lang="en">Research</span></h2>
         <article class="paper" id="dimoe">
-          <h3><a href="https://arxiv.org/abs/2605.07494">DIMoE-Adapters: Dynamic Expert Evolution for Continual Learning in Vision–Language Models</a></h3>
+          <h3><a href="dimoe-adapters/">DIMoE-Adapters: Dynamic Expert Evolution for Continual Learning in Vision–Language Models</a></h3>
           <p class="venue"><span lang="zh-CN">AAAI 2027（CCF-A）· 已录用 · 第一作者</span><span lang="en">AAAI 2027 (CCF-A) · Accepted · First author</span></p>
           <figure>
             <a href="assets/dimoe-framework.png">
               <img src="assets/dimoe-framework.png" alt="DIMoE-Adapters architecture with self-calibrated expert evolution and prototype-guided selection" width="1559" height="756" loading="lazy">
             </a>
           </figure>
-          <div class="actions"><a class="chip" href="https://arxiv.org/abs/2605.07494">arXiv</a><a class="chip" href="https://arxiv.org/pdf/2605.07494">PDF</a></div>
+          <div class="actions"><a class="chip" href="dimoe-adapters/"><span lang="zh-CN">项目主页</span><span lang="en">Project page</span></a><a class="chip" href="https://arxiv.org/abs/2605.07494">arXiv</a><a class="chip" href="https://arxiv.org/pdf/2605.07494">PDF</a></div>
         </article>
-        <article class="paper">
-          <h3><a href="https://arxiv.org/abs/2605.07512">Hierarchical Dual-Subspace Decoupling for Continual Learning in Vision–Language Models</a></h3>
-          <p class="venue"><span lang="zh-CN">arXiv 预印本 · 第一作者</span><span lang="en">arXiv preprint · First author</span></p>
+        <article class="paper" id="cira">
+          <h3><a href="https://arxiv.org/abs/2611.23865">On Demand, Not Uniformity: Adaptive Expert Orchestration for Multimodal Continual Instruction Tuning</a></h3>
+          <p class="venue"><span lang="zh-CN">CIRA-MoE · arXiv 预印本 · 第一作者</span><span lang="en">CIRA-MoE · arXiv preprint · First author</span></p>
           <figure>
-            <a href="assets/hdsd-framework.png">
-              <img src="assets/hdsd-framework.png" alt="HDSD architecture with shared and task-specific parameter subspaces" width="1361" height="606" loading="lazy">
+            <a href="assets/cira-framework.webp">
+              <img src="assets/cira-framework.webp" alt="CIRA-MoE framework for layer-wise expert injection and token-wise residual arbitration" width="1450" height="724" loading="lazy">
             </a>
           </figure>
-          <div class="actions"><a class="chip" href="https://arxiv.org/abs/2605.07512">arXiv</a><a class="chip" href="https://arxiv.org/pdf/2605.07512">PDF</a></div>
+          <div class="actions"><a class="chip" href="https://arxiv.org/abs/2611.23865">arXiv</a><a class="chip" href="https://arxiv.org/pdf/2611.23865">PDF</a></div>
         </article>
+      </section>
+
+      <section class="card section" id="patents">
+        <h2><span lang="zh-CN">发明专利与软件著作权</span><span lang="en">Patents &amp; Software Copyright</span></h2>
+        <div class="records">
+          <article class="record">
+            <h3><span lang="zh-CN">一种基于分布引导的大语言模型机器遗忘应用方法</span><span lang="en">Distribution-Guided Machine Unlearning for Large Language Models</span></h3>
+            <p class="venue"><span lang="zh-CN">发明专利申请 · 202610431273.4 · 已进入实质审查</span><span lang="en">Invention patent application · 202610431273.4 · Entered substantive examination</span></p>
+            <figure class="certificate">
+              <a href="assets/certificates/patent-exam.webp">
+                <img src="assets/certificates/patent-exam.webp" alt="发明专利实质审查通知书节选 / Excerpt from the substantive examination notice" loading="lazy">
+              </a>
+            </figure>
+          </article>
+          <article class="record">
+            <h3><span lang="zh-CN">基于扩散模型的智能图像生成系统 V1.0</span><span lang="en">Diffusion-Based Intelligent Image Generation System V1.0</span></h3>
+            <p class="venue"><span lang="zh-CN">软件著作权已登记 · 2026SR0794792 · 著作权人：西安电子科技大学</span><span lang="en">Registered software copyright · 2026SR0794792 · Copyright holder: Xidian University</span></p>
+            <figure class="certificate">
+              <a href="assets/certificates/software.webp">
+                <img src="assets/certificates/software.webp" alt="计算机软件著作权登记证书 / Software copyright registration certificate" loading="lazy">
+              </a>
+            </figure>
+          </article>
+        </div>
       </section>
 
       <section class="card section" id="awards">
@@ -99,7 +124,29 @@
           <li><span lang="zh-CN">西安电子科技大学校级奖学金（2022–2025）</span><span lang="en">Xidian University scholarships (2022–2025)</span></li>
           <li><span lang="zh-CN">美国大学生数学建模竞赛 Honorable Mention（2023）</span><span lang="en">Honorable Mention, Mathematical Contest in Modeling (2023)</span></li>
           <li><span lang="zh-CN">校级优秀本科毕业设计</span><span lang="en">School-level outstanding undergraduate thesis</span></li>
+          <li><span lang="zh-CN">第十四届全国大学生数学竞赛（非数学类）省级二等奖</span><span lang="en">Provincial Second Prize, 14th Chinese Mathematics Competition (Non-Mathematics Division)</span></li>
+          <li><span lang="zh-CN">2022 年省级大学生创新创业训练计划项目结题优秀</span><span lang="en">Excellent completion rating, 2022 Provincial Undergraduate Innovation and Entrepreneurship Training Program</span></li>
         </ul>
+        <div class="gallery">
+          <h3><span lang="zh-CN">获奖证书展示</span><span lang="en">Award Certificates</span></h3>
+          <figure class="certificate">
+            <a href="assets/certificates/mcm-2023.webp"><img src="assets/certificates/mcm-2023.webp" alt="2023 Mathematical Contest in Modeling Honorable Mention certificate" loading="lazy"></a>
+            <figcaption><span lang="zh-CN">2023 美国大学生数学建模竞赛 H 奖</span><span lang="en">2023 MCM Honorable Mention</span></figcaption>
+          </figure>
+          <figure class="certificate">
+            <a href="assets/certificates/cmc-second-prize.webp"><img src="assets/certificates/cmc-second-prize.webp" alt="第十四届全国大学生数学竞赛（非数学类）二等奖证书 / Chinese Mathematics Competition Second Prize certificate" loading="lazy"></a>
+            <figcaption><span lang="zh-CN">第十四届全国大学生数学竞赛（非数学类）二等奖</span><span lang="en">Second Prize, 14th Chinese Mathematics Competition (Non-Mathematics Division)</span></figcaption>
+          </figure>
+          <figure class="certificate">
+            <a href="assets/certificates/innovation.webp"><img src="assets/certificates/innovation.webp" alt="2022 年省级大学生创新创业训练计划项目结题优秀证书 / Provincial innovation project certificate" loading="lazy"></a>
+            <figcaption><span lang="zh-CN">省级大学生创新创业训练计划项目结题优秀</span><span lang="en">Excellent completion rating for the provincial innovation project</span></figcaption>
+          </figure>
+          <div class="gallery-controls" hidden>
+            <button class="chip" type="button" data-step="-1"><span lang="zh-CN">上一张</span><span lang="en">Previous</span></button>
+            <span class="gallery-count" aria-live="polite"></span>
+            <button class="chip" type="button" data-step="1"><span lang="zh-CN">下一张</span><span lang="en">Next</span></button>
+          </div>
+        </div>
       </section>
     </main>
   </div>

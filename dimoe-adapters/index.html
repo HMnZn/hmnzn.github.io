@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DIMoE-Adapters · Dynamic Expert Evolution for Continual Learning in Vision–Language Models · AAAI 2027.">
+  <meta property="og:title" content="DIMoE-Adapters · AAAI 2027">
+  <meta property="og:description" content="Dynamic expert evolution for continual learning in vision–language models.">
+  <meta property="og:image" content="https://hmnzn.github.io/assets/dimoe-framework.png">
+  <link rel="canonical" href="https://hmnzn.github.io/dimoe-adapters/">
+  <link rel="icon" href="../assets/monogram.png" type="image/png">
+  <link rel="stylesheet" href="../assets/project.css">
+  <script src="../assets/citation.js" defer></script>
+  <title>DIMoE-Adapters · AAAI 2027</title>
+</head>
+<body>
+  <header class="project-header">
+    <div class="wrap"><a href="../#research">秦孟鑫 · 个人主页</a></div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="paper-title">
+      <div class="wrap">
+        <h1 id="paper-title" lang="en">DIMoE-Adapters: Dynamic Expert Evolution for Continual Learning in Vision–Language Models</h1>
+        <p class="authors" lang="en"><a href="../">Mengxin Qin</a>, Xiang Zhang, Xi Wang, Kun Wei, Xu Yang, Cheng Deng</p>
+        <p class="affiliation" lang="en">School of Electronic Engineering, Xidian University</p>
+        <p class="venue" lang="en">AAAI 2027</p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2605.07494">论文 PDF</a>
+          <a href="https://arxiv.org/abs/2605.07494">arXiv</a>
+          <a href="#bibtex">BibTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap reading">
+      <figure class="framework">
+        <a href="../assets/dimoe-framework.png">
+          <img src="../assets/dimoe-framework.png" width="1559" height="756" alt="DIMoE-Adapters 框架：CLIP 编码器、动态专家演化和原型引导的专家选择">
+        </a>
+        <figcaption>DIMoE-Adapters 框架。训练阶段动态调整专家池，推理阶段根据任务原型选择专家路径。</figcaption>
+      </figure>
+
+      <section aria-labelledby="abstract-title">
+        <h2 id="abstract-title">摘要</h2>
+        <p>视觉语言模型在顺序学习不同领域的任务时，需要适应新领域，同时尽量保留已学知识与零样本泛化能力。DIMoE-Adapters 在冻结的 CLIP 主干中加入稀疏专家适配器，并根据训练信号扩充、裁剪和冻结专家。推理时，模型利用历史任务的特征原型选择专家。如果输入和已有任务的原型都不匹配，模型回退到冻结的 CLIP，保留对未见任务的零样本能力。</p>
+      </section>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">实验结果</h2>
+        <p>在包含 11 个视觉域的 MTIL（Order I）基准上，DIMoE-Adapters 的平均和最终准确率分别比 MoE-Adapters 高 2.4 和 4.0 个百分点。</p>
+        <div class="table-frame">
+          <table>
+            <caption>MTIL（Order I）跨域准确率</caption>
+            <thead><tr><th scope="col">方法</th><th scope="col">平均准确率</th><th scope="col">最终准确率</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">MoE-Adapters</th><td>76.7%</td><td>85.0%</td></tr>
+              <tr><th scope="row">DIMoE-Adapters</th><td><strong>79.1%</strong></td><td><strong>89.0%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-source"><a href="https://arxiv.org/html/2605.07494v1#S3.T1">完整实验表格（arXiv）</a></p>
+      </section>
+
+      <section aria-labelledby="bibtex">
+        <div class="citation-heading">
+          <h2 id="bibtex">BibTeX</h2>
+          <button type="button" id="copy-citation" hidden>复制</button>
+        </div>
+        <pre><code id="citation">@misc{qin2026dimoeadapters,
+  title = {{DIMoE-Adapters}: Dynamic Expert Evolution for Continual Learning in Vision--Language Models},
+  author = {Qin, Mengxin and Zhang, Xiang and Wang, Xi and Wei, Kun and Yang, Xu and Deng, Cheng},
+  year = {2026},
+  eprint = {2605.07494},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2605.07494}
+}</code></pre>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="project-footer">
+    <div class="wrap"><a href="../#research">返回学术研究</a></div>
+  </footer>
+</body>
+</html>

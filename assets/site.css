@@ -97,3 +97,16 @@ body { background: linear-gradient(var(--bg-soft) 180px, var(--bg) 1150px); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+.records { display: grid; gap: 12px; }
+.record { border-left: 3px solid var(--primary); background: color-mix(in srgb, var(--card) 94%, var(--accent)); border-radius: 8px; padding: 12px; }
+.record h3, .gallery h3 { font-size: 1.04rem; line-height: 1.45; }
+.record .venue { margin-top: 4px; color: var(--muted); font-size: .9rem; }
+.certificate { margin-top: .65rem; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--bg-soft); text-align: center; }
+.certificate a { display: block; }
+.certificate img { display: block; margin-inline: auto; max-width: 100%; width: auto; height: auto; max-height: 470px; object-fit: contain; box-shadow: var(--shadow); }
+.certificate figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+.gallery { margin-top: 19px; }
+.gallery h3 { text-align: center; }
+.gallery .certificate a { display: grid; place-items: center; min-height: clamp(225px, 46vw, 470px); }
+.gallery-controls { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 10px; }
+.gallery-count { color: var(--muted); font-variant-numeric: tabular-nums; }
