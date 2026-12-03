@@ -1,0 +1,19 @@
+/* Bootstrap Icons 1.11.3 · MIT. See bootstrap-icons-license.txt. */
+@font-face { font-family: bootstrap-icons; src: url(bootstrap-icons.woff2) format("woff2"); font-display: block; }
+.bi::before { display: inline-block; font: normal 1em/1 bootstrap-icons; vertical-align: -.125em; }
+.bi-envelope::before { content:"\f32f" }
+.bi-github::before { content:"\f3ed" }
+.bi-file-earmark-pdf::before { content:"\f63e" }
+.bi-journal-text::before { content:"\f444" }
+.bi-translate::before { content:"\f658" }
+.bi-moon-stars::before { content:"\f496" }
+.bi-sun::before { content:"\f5a2" }
+.bi-hand-thumbs-up::before { content:"\f407" }
+.bi-clipboard::before { content:"\f290" }
+.bi-window::before { content:"\f620" }
+.bi-geo-alt::before { content:"\f3e8" }
+.bi-chevron-left::before { content:"\f284" }
+.bi-chevron-right::before { content:"\f285" }
+.bi-telephone::before { content:"\f5c1" }
+.bi-file-earmark-person::before { content:"\f379" }
+.bi-link-45deg::before { content:"\f470" }

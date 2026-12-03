@@ -1,86 +1,164 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DIMoE-Adapters · Dynamic Expert Evolution for Continual Learning in Vision–Language Models · AAAI 2027.">
+  <meta name="description" content="DIMoE-Adapters, an AAAI 2027 paper on dynamic expert evolution for continual learning in vision–language models.">
   <meta property="og:title" content="DIMoE-Adapters · AAAI 2027">
   <meta property="og:description" content="Dynamic expert evolution for continual learning in vision–language models.">
   <meta property="og:image" content="https://hmnzn.github.io/assets/dimoe-framework.png">
   <link rel="canonical" href="https://hmnzn.github.io/dimoe-adapters/">
-  <link rel="icon" href="../assets/monogram.png" type="image/png">
+  <link rel="icon" href="../assets/optic.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../assets/vendor/icons.css">
   <link rel="stylesheet" href="../assets/project.css">
   <script src="../assets/citation.js" defer></script>
-  <title>DIMoE-Adapters · AAAI 2027</title>
+  <title>DIMoE-Adapters: Dynamic Expert Evolution for Continual Learning in Vision–Language Models</title>
 </head>
 <body>
-  <header class="project-header">
-    <div class="wrap"><a href="../#research">秦孟鑫 · 个人主页</a></div>
-  </header>
   <main>
     <section class="hero" aria-labelledby="paper-title">
       <div class="wrap">
-        <h1 id="paper-title" lang="en">DIMoE-Adapters: Dynamic Expert Evolution for Continual Learning in Vision–Language Models</h1>
-        <p class="authors" lang="en"><a href="../">Mengxin Qin</a>, Xiang Zhang, Xi Wang, Kun Wei, Xu Yang, Cheng Deng</p>
-        <p class="affiliation" lang="en">School of Electronic Engineering, Xidian University</p>
-        <p class="venue" lang="en">AAAI 2027</p>
+        <h1 id="paper-title">DIMoE-Adapters: Dynamic Expert Evolution for Continual Learning in Vision–Language Models</h1>
+        <p class="authors"><a href="../">Mengxin Qin</a>, Xiang Zhang, Xi Wang, Weitao An, Kun Wei<sup>*</sup></p>
+        <p class="affiliation">School of Electronic Engineering, Xidian University<br><small>* Corresponding author</small></p>
+        <p class="venue">AAAI 2027</p>
         <div class="links">
-          <a href="https://arxiv.org/pdf/2605.07494">论文 PDF</a>
-          <a href="https://arxiv.org/abs/2605.07494">arXiv</a>
-          <a href="#bibtex">BibTeX</a>
+          <a class="button" href="../assets/papers/AAAI27_DyMoE.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Paper (PDF)</a>
+          <a class="button" href="#results"><i class="bi bi-journal-text" aria-hidden="true"></i> Results</a>
+          <a class="button" href="#bibtex"><i class="bi bi-clipboard" aria-hidden="true"></i> BibTeX</a>
         </div>
       </div>
     </section>
 
-    <div class="wrap reading">
-      <figure class="framework">
-        <a href="../assets/dimoe-framework.png">
-          <img src="../assets/dimoe-framework.png" width="1559" height="756" alt="DIMoE-Adapters 框架：CLIP 编码器、动态专家演化和原型引导的专家选择">
-        </a>
-        <figcaption>DIMoE-Adapters 框架。训练阶段动态调整专家池，推理阶段根据任务原型选择专家路径。</figcaption>
+    <section class="wrap section teaser" aria-label="Framework overview">
+      <figure>
+        <a href="../assets/dimoe-framework.png"><img src="../assets/dimoe-framework.png" width="1395" height="678" alt="DIMoE-Adapters architecture with a frozen CLIP backbone, self-calibrated expert evolution and prototype-guided selection"></a>
       </figure>
+      <p><strong>DIMoE-Adapters</strong> evolves a sparse pool of expert adapters as new domains arrive. Self-Calibrated Expert Evolution (SCEE) grows or prunes the pool using training dynamics. Prototype-Guided Expert Selection (PGES) routes inputs to the appropriate experts or falls back to the frozen CLIP model for unfamiliar domains.</p>
+    </section>
 
-      <section aria-labelledby="abstract-title">
-        <h2 id="abstract-title">摘要</h2>
-        <p>视觉语言模型在顺序学习不同领域的任务时，需要适应新领域，同时尽量保留已学知识与零样本泛化能力。DIMoE-Adapters 在冻结的 CLIP 主干中加入稀疏专家适配器，并根据训练信号扩充、裁剪和冻结专家。推理时，模型利用历史任务的特征原型选择专家。如果输入和已有任务的原型都不匹配，模型回退到冻结的 CLIP，保留对未见任务的零样本能力。</p>
-      </section>
+    <section class="wrap section" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="copy">Vision–language models must learn from sequential domains while retaining previous knowledge and zero-shot generalization. Fixed expert budgets make it difficult to meet these objectives when domains differ substantially. DIMoE-Adapters updates expert capacity during training and uses task prototypes to guide inference. Across multi-domain and class-incremental benchmarks, the method improves retention and adaptation while reducing the training cost compared with MoE-Adapters.</p>
+    </section>
 
-      <section aria-labelledby="results-title">
-        <h2 id="results-title">实验结果</h2>
-        <p>在包含 11 个视觉域的 MTIL（Order I）基准上，DIMoE-Adapters 的平均和最终准确率分别比 MoE-Adapters 高 2.4 和 4.0 个百分点。</p>
-        <div class="table-frame">
-          <table>
-            <caption>MTIL（Order I）跨域准确率</caption>
-            <thead><tr><th scope="col">方法</th><th scope="col">平均准确率</th><th scope="col">最终准确率</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">MoE-Adapters</th><td>76.7%</td><td>85.0%</td></tr>
-              <tr><th scope="row">DIMoE-Adapters</th><td><strong>79.1%</strong></td><td><strong>89.0%</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-source"><a href="https://arxiv.org/html/2605.07494v1#S3.T1">完整实验表格（arXiv）</a></p>
-      </section>
+    <section class="wrap section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Main Results</h2>
+      <p class="copy">In MTIL (Order I), DIMoE-Adapters reaches <strong>69.3% Transfer, 79.1% Avg. and 89.0% Last</strong> across the benchmark. The corresponding gains over MoE-Adapters are 0.4, 2.4 and 4.0 percentage points.</p>
+      <div class="table-frame wide mtil" tabindex="0" role="region" aria-label="MTIL results by domain">
+        <table>
+          <caption>Table 1. Multi-domain task-incremental learning on MTIL (Order I), accuracy in %.</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Aircraft</th><th scope="col">Caltech101</th><th scope="col">CIFAR100</th><th scope="col">DTD</th><th scope="col">EuroSAT</th><th scope="col">Flowers</th><th scope="col">Food</th><th scope="col">MNIST</th><th scope="col">OxfordPet</th><th scope="col">Cars</th><th scope="col">SUN397</th><th scope="col">Average</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Zero-shot</th><td>24.3</td><td>88.4</td><td>68.2</td><td>44.6</td><td>54.9</td><td>71.0</td><td>88.5</td><td>59.4</td><td>89.0</td><td>64.7</td><td>65.2</td><td>65.3</td></tr>
+            <tr><th scope="row">Fine-tune</th><td>62.0</td><td>95.1</td><td>89.6</td><td>79.5</td><td>98.9</td><td>97.5</td><td>92.7</td><td>99.6</td><td>94.7</td><td>89.6</td><td>81.8</td><td>89.2</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="metric"><th scope="rowgroup" colspan="13">Transfer</th></tr>
+            <tr><th scope="row">LwF</th><td>–</td><td>74.5</td><td>56.9</td><td>39.1</td><td>51.1</td><td>52.6</td><td>72.8</td><td>60.6</td><td>75.1</td><td>30.3</td><td>55.9</td><td>58.9</td></tr>
+            <tr><th scope="row">iCaRL</th><td>–</td><td>56.6</td><td>44.6</td><td>32.7</td><td>39.3</td><td>46.6</td><td>68.0</td><td>46.0</td><td>77.4</td><td>31.9</td><td>60.5</td><td>50.4</td></tr>
+            <tr><th scope="row">WiSE-FT</th><td>–</td><td>73.5</td><td>55.6</td><td>35.6</td><td>41.5</td><td>47.0</td><td>68.3</td><td>53.9</td><td>69.3</td><td>26.8</td><td>51.9</td><td>52.3</td></tr>
+            <tr><th scope="row">ZSCL</th><td>–</td><td>86.0</td><td>67.4</td><td><strong>45.4</strong></td><td>50.4</td><td>69.1</td><td>87.6</td><td><strong>61.8</strong></td><td>86.8</td><td>60.1</td><td><strong>66.8</strong></td><td>68.1</td></tr>
+            <tr><th scope="row">MoE-Adapters</th><td>–</td><td>87.9</td><td>68.2</td><td>44.4</td><td>49.9</td><td>70.7</td><td>88.7</td><td>59.7</td><td><strong>89.1</strong></td><td>64.5</td><td>65.5</td><td>68.9</td></tr>
+            <tr><th scope="row">MoE-Adapters++</th><td>–</td><td>87.9</td><td>68.2</td><td>45.1</td><td>54.6</td><td><strong>71.2</strong></td><td><strong>88.8</strong></td><td>59.5</td><td>88.6</td><td>63.3</td><td>63.1</td><td>69.0</td></tr>
+            <tr><th scope="row">LEBA</th><td>–</td><td><strong>88.5</strong></td><td><strong>68.3</strong></td><td>44.8</td><td>49.4</td><td>70.2</td><td>88.6</td><td>60.9</td><td><strong>89.1</strong></td><td><strong>64.8</strong></td><td>64.2</td><td>69.2</td></tr>
+            <tr class="ours"><th scope="row">DIMoE-Adapters</th><td>–</td><td><strong>88.5</strong></td><td>68.2</td><td>44.7</td><td><strong>55.0</strong></td><td>69.5</td><td>88.5</td><td>58.9</td><td><strong>89.1</strong></td><td>64.7</td><td>65.9</td><td><strong>69.3</strong></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="metric"><th scope="rowgroup" colspan="13">Avg.</th></tr>
+            <tr><th scope="row">LwF</th><td>36.3</td><td>86.9</td><td>72.0</td><td>59.0</td><td>73.7</td><td>60.0</td><td>73.6</td><td>74.8</td><td>80.0</td><td>37.3</td><td>58.1</td><td>64.7</td></tr>
+            <tr><th scope="row">iCaRL</th><td>35.5</td><td>89.2</td><td>72.2</td><td>60.6</td><td>68.8</td><td>70.0</td><td>78.2</td><td>62.3</td><td>81.8</td><td>41.2</td><td>62.5</td><td>65.7</td></tr>
+            <tr><th scope="row">WiSE-FT</th><td>26.7</td><td>86.5</td><td>64.3</td><td>57.1</td><td>65.7</td><td>58.7</td><td>71.1</td><td>70.5</td><td>75.8</td><td>36.9</td><td>54.6</td><td>60.7</td></tr>
+            <tr><th scope="row">ZSCL</th><td>45.1</td><td>92.0</td><td>80.1</td><td>64.3</td><td>79.5</td><td>81.6</td><td>89.6</td><td><strong>75.2</strong></td><td>88.9</td><td>64.7</td><td><strong>68.0</strong></td><td>75.4</td></tr>
+            <tr><th scope="row">MoE-Adapters</th><td>50.2</td><td>91.9</td><td>83.1</td><td>69.4</td><td>78.9</td><td>84.0</td><td>89.1</td><td>73.7</td><td>89.3</td><td>67.7</td><td>66.9</td><td>76.7</td></tr>
+            <tr><th scope="row">MoE-Adapters++</th><td>55.8</td><td>94.6</td><td>81.4</td><td>70.4</td><td>82.4</td><td>83.6</td><td>90.0</td><td>73.5</td><td><strong>90.1</strong></td><td>66.0</td><td>64.2</td><td>77.5</td></tr>
+            <tr><th scope="row">LEBA</th><td>53.9</td><td>94.9</td><td>83.8</td><td><strong>70.8</strong></td><td>79.8</td><td><strong>85.1</strong></td><td>89.1</td><td>74.8</td><td>89.3</td><td><strong>69.2</strong></td><td>65.8</td><td>77.9</td></tr>
+            <tr class="ours"><th scope="row">DIMoE-Adapters</th><td><strong>61.6</strong></td><td><strong>96.4</strong></td><td><strong>85.1</strong></td><td>69.7</td><td><strong>82.9</strong></td><td>84.3</td><td><strong>90.4</strong></td><td>73.7</td><td>90.0</td><td>69.1</td><td>67.4</td><td><strong>79.1</strong></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="metric"><th scope="rowgroup" colspan="13">Last</th></tr>
+            <tr><th scope="row">LwF</th><td>26.3</td><td>87.5</td><td>71.9</td><td>66.6</td><td>79.9</td><td>66.9</td><td>83.8</td><td><strong>99.6</strong></td><td>92.1</td><td>66.1</td><td>80.4</td><td>74.6</td></tr>
+            <tr><th scope="row">iCaRL</th><td>35.8</td><td>93.0</td><td>77.0</td><td>70.2</td><td>83.3</td><td>88.5</td><td>90.4</td><td>86.7</td><td>93.2</td><td>81.2</td><td>81.9</td><td>80.1</td></tr>
+            <tr><th scope="row">WiSE-FT</th><td>27.2</td><td>90.8</td><td>68.0</td><td>68.9</td><td>86.9</td><td>74.0</td><td>87.6</td><td><strong>99.6</strong></td><td>92.6</td><td>77.8</td><td>81.3</td><td>77.7</td></tr>
+            <tr><th scope="row">ZSCL</th><td>40.6</td><td>92.2</td><td>81.3</td><td>70.5</td><td>94.8</td><td>90.5</td><td>91.9</td><td>98.7</td><td>93.9</td><td>85.3</td><td>80.2</td><td>83.6</td></tr>
+            <tr><th scope="row">MoE-Adapters</th><td>49.8</td><td>92.2</td><td>86.1</td><td>78.1</td><td>95.7</td><td>94.3</td><td>89.5</td><td>98.1</td><td>89.9</td><td>81.6</td><td>80.0</td><td>85.0</td></tr>
+            <tr><th scope="row">MoE-Adapters++</th><td>55.8</td><td>95.2</td><td>84.3</td><td><strong>79.9</strong></td><td>98.2</td><td>96.3</td><td>91.4</td><td>98.1</td><td><strong>94.2</strong></td><td>78.3</td><td>76.2</td><td>86.2</td></tr>
+            <tr><th scope="row">LEBA</th><td>55.1</td><td>95.2</td><td>87.4</td><td>78.8</td><td>97.2</td><td><strong>97.3</strong></td><td>89.5</td><td>99.1</td><td>89.6</td><td><strong>88.8</strong></td><td>82.4</td><td>87.3</td></tr>
+            <tr class="ours"><th scope="row">DIMoE-Adapters</th><td><strong>61.7</strong></td><td><strong>97.2</strong></td><td><strong>88.8</strong></td><td>79.1</td><td><strong>98.9</strong></td><td>96.6</td><td><strong>92.6</strong></td><td><strong>99.6</strong></td><td>92.6</td><td><strong>88.8</strong></td><td><strong>82.9</strong></td><td><strong>89.0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Transfer measures performance before the target domain is learned. Avg. measures accuracy over the training sequence. Last measures accuracy after the last task. The first two rows are reference settings.</p>
+      <h3>Class-Incremental Learning</h3>
+      <p class="copy">The comparison below covers all six task-increment settings used for CIFAR-100 and Tiny-ImageNet.</p>
+      <div class="table-frame wide" tabindex="0" role="region" aria-label="Class-incremental learning results">
+        <table>
+          <caption>Table 2. Class-incremental learning on CIFAR-100 and Tiny-ImageNet, accuracy in %.</caption>
+          <thead>
+            <tr><th scope="col" rowspan="3">Method</th><th scope="colgroup" colspan="6">CIFAR-100</th><th scope="colgroup" colspan="6">Tiny-ImageNet</th></tr>
+            <tr><th scope="colgroup" colspan="2">10-step</th><th scope="colgroup" colspan="2">20-step</th><th scope="colgroup" colspan="2">50-step</th><th scope="colgroup" colspan="2">5-step</th><th scope="colgroup" colspan="2">10-step</th><th scope="colgroup" colspan="2">20-step</th></tr>
+            <tr><th scope="col">Avg.</th><th scope="col">Last</th><th scope="col">Avg.</th><th scope="col">Last</th><th scope="col">Avg.</th><th scope="col">Last</th><th scope="col">Avg.</th><th scope="col">Last</th><th scope="col">Avg.</th><th scope="col">Last</th><th scope="col">Avg.</th><th scope="col">Last</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">CLIP Zero-shot</th><td>74.47</td><td>65.92</td><td>75.20</td><td>65.74</td><td>75.67</td><td>65.94</td><td>69.62</td><td>65.30</td><td>69.55</td><td>65.59</td><td>69.49</td><td>65.30</td></tr>
+            <tr><th scope="row">Continual-FT</th><td>65.46</td><td>53.23</td><td>59.69</td><td>43.13</td><td>39.23</td><td>18.89</td><td>61.54</td><td>46.66</td><td>57.05</td><td>41.54</td><td>54.62</td><td>44.55</td></tr>
+            <tr><th scope="row">LwF</th><td>65.86</td><td>48.04</td><td>60.64</td><td>40.56</td><td>47.69</td><td>32.90</td><td>60.97</td><td>48.77</td><td>57.60</td><td>44.00</td><td>54.79</td><td>42.26</td></tr>
+            <tr><th scope="row">iCaRL</th><td>79.35</td><td>70.97</td><td>73.32</td><td>64.55</td><td>71.28</td><td>59.07</td><td>72.05</td><td>70.39</td><td>73.43</td><td>67.95</td><td>69.65</td><td>64.68</td></tr>
+            <tr><th scope="row">LwF-VR</th><td>78.81</td><td>70.75</td><td>74.54</td><td>63.54</td><td>71.02</td><td>59.45</td><td>77.56</td><td>70.89</td><td>74.12</td><td>67.05</td><td>69.94</td><td>63.89</td></tr>
+            <tr><th scope="row">ZSCL</th><td>82.15</td><td>73.65</td><td>80.39</td><td>69.58</td><td>79.92</td><td>67.36</td><td>80.27</td><td>73.57</td><td>78.61</td><td>71.62</td><td>77.18</td><td>68.30</td></tr>
+            <tr><th scope="row">MoE-Adapters++</th><td>85.21</td><td>77.52</td><td>83.72</td><td>76.20</td><td>83.60</td><td>75.24</td><td>81.12</td><td>76.81</td><td>80.23</td><td>76.35</td><td>79.96</td><td>75.77</td></tr>
+            <tr class="ours"><th scope="row">DIMoE-Adapters</th><td><strong>86.14</strong></td><td><strong>78.59</strong></td><td><strong>84.83</strong></td><td><strong>76.70</strong></td><td><strong>84.21</strong></td><td><strong>76.22</strong></td><td><strong>82.36</strong></td><td><strong>78.42</strong></td><td><strong>81.54</strong></td><td><strong>77.90</strong></td><td><strong>80.93</strong></td><td><strong>77.11</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Training Cost</h3>
+      <div class="table-frame cost" tabindex="0" role="region" aria-label="Training cost table">
+        <table>
+          <caption>Table 3. Computational cost during training on a single NVIDIA A6000.</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Trainable parameters</th><th scope="col">GPU memory</th><th scope="col">Time per iteration</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LwF</th><td>149.6 M</td><td>32,172 MiB</td><td>1.54 s</td></tr>
+            <tr><th scope="row">ZSCL</th><td>149.6 M</td><td>26,290 MiB</td><td>3.94 s</td></tr>
+            <tr><th scope="row">MoE-Adapters</th><td>59.8 M</td><td>22,358 MiB</td><td>1.58 s</td></tr>
+            <tr class="ours"><th scope="row">DIMoE-Adapters</th><td><strong>39.5 M</strong></td><td><strong>16,352 MiB</strong></td><td><strong>1.24 s</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-      <section aria-labelledby="bibtex">
-        <div class="citation-heading">
-          <h2 id="bibtex">BibTeX</h2>
-          <button type="button" id="copy-citation" hidden>复制</button>
-        </div>
-        <pre><code id="citation">@misc{qin2026dimoeadapters,
+    <section class="wrap section" id="visualizations" aria-labelledby="visualizations-title">
+      <h2 id="visualizations-title">Visualizations</h2>
+      <figure class="result-figure">
+        <a href="../assets/papers/continual-accuracy.webp"><img src="../assets/papers/continual-accuracy.webp" width="1792" height="417" loading="lazy" alt="Four accuracy curves comparing DIMoE-Adapters against continual-learning baselines on Aircraft, DTD, EuroSAT and Flowers"></a>
+        <figcaption><strong>Accuracy across the task stream.</strong> Dashed lines show zero-shot performance before learning a task. Task 0 is the original CLIP. In the domains shown, DIMoE-Adapters retains most of its post-learning accuracy as later tasks arrive.</figcaption>
+      </figure>
+      <div class="figures-grid">
+        <figure class="result-figure">
+          <a href="../assets/papers/layerwise-evolution.webp"><img src="../assets/papers/layerwise-evolution.webp" width="809" height="575" loading="lazy" alt="Expert counts in four layers over successive tasks and utilization heatmaps for layers 3 and 9"></a>
+          <figcaption><strong>Layer-wise expert evolution.</strong> Shallower layers in the analysis add more experts, while deeper layers use a smaller pool. The heatmaps show how expert use varies by domain.</figcaption>
+        </figure>
+        <figure class="result-figure">
+          <a href="../assets/papers/scee-analysis.webp"><img src="../assets/papers/scee-analysis.webp" width="864" height="629" loading="lazy" alt="Expert expansion and pruning trajectories, decision regions and layer-wise expert counts for the Flowers task"></a>
+          <figcaption><strong>Expert expansion and pruning on Flowers.</strong> SCEE uses optimization instability and expert contribution to decide where to grow capacity and which experts to prune.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="bibtex">
+      <h2 id="bibtex" class="left">BibTeX</h2>
+      <div class="citation-box">
+        <pre><code id="citation">@inproceedings{qin2027dimoeadapters,
   title = {{DIMoE-Adapters}: Dynamic Expert Evolution for Continual Learning in Vision--Language Models},
-  author = {Qin, Mengxin and Zhang, Xiang and Wang, Xi and Wei, Kun and Yang, Xu and Deng, Cheng},
-  year = {2026},
-  eprint = {2605.07494},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  url = {https://arxiv.org/abs/2605.07494}
+  author = {Qin, Mengxin and Zhang, Xiang and Wang, Xi and An, Weitao and Wei, Kun},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027},
+  url = {https://hmnzn.github.io/assets/papers/AAAI27_DyMoE.pdf}
 }</code></pre>
-        <p class="copy-status" id="copy-status" role="status"></p>
-      </section>
-    </div>
+        <button class="button" type="button" id="copy-citation" hidden><i class="bi bi-clipboard" aria-hidden="true"></i> Copy</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </section>
   </main>
-  <footer class="project-footer">
-    <div class="wrap"><a href="../#research">返回学术研究</a></div>
-  </footer>
+  <footer><div class="wrap"><a href="../#research">Mengxin Qin · Academic Homepage</a></div></footer>
 </body>
 </html>

@@ -1,3 +1,4 @@
+@font-face { font-family: Inter; src: url(vendor/inter.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
 /* Layout adapted from TKing-Su/TKing-Su.github.io. See the MIT notice in LICENSE. */
 :root {
   --bg: #fff;
@@ -110,3 +111,29 @@ body { background: linear-gradient(var(--bg-soft) 180px, var(--bg) 1150px); }
 .gallery .certificate a { display: grid; place-items: center; min-height: clamp(225px, 46vw, 470px); }
 .gallery-controls { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 10px; }
 .gallery-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* OPTIC Lab homepage accents and section rhythm. */
+:root { --bg-soft: #fafafa; --line: #e5e7eb; --muted: #606b7b; }
+[data-theme="dark"] { --bg-soft: #0f1520; --line: #344154; --muted: #aab5c4; }
+body { background: linear-gradient(180deg, var(--bg-soft), var(--bg) 55rem); }
+nav { gap: .8rem; }
+nav .chip, nav .theme { min-height: 34px; }
+.theme i { font-size: 1rem; }
+.profile .muted { margin-top: 21px; }
+.profile .actions { margin-top: 21px; gap: .4rem; }
+.profile .chip, .paper .chip { font-size: .82rem; gap: .35rem; }
+.profile .like { display: flex; width: 100%; justify-content: flex-start; margin-top: 31px; border-color: color-mix(in srgb, var(--primary) 40%, var(--line)); }
+.profile .like[aria-pressed="true"] { background: color-mix(in srgb, var(--card) 85%, var(--accent)); color: var(--primary); }
+.advisor { margin-inline-start: 37px; }
+.contact { list-style: none; padding: 0; }
+.contact li { display: flex; align-items: baseline; gap: .6rem; }
+.contact li + li { margin-top: .35rem; }
+.contact i { flex: 0 0 1em; color: var(--muted); }
+.paper-covers .certificate a { min-height: 0; }
+.paper-covers .certificate img { max-height: min(640px, 112vw); }
+.records .record h3 { overflow-wrap: anywhere; }
+@media (max-width: 765px) {
+  .header-inner { flex-wrap: wrap; padding-block: 10px; gap: 6px; }
+  nav { gap: 5px; }
+}
+.contact li { flex-wrap: wrap; }

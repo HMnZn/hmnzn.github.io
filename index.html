@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="秦孟鑫（Mengxin Qin）的个人学术主页。西安电子科技大学硕士研究生，研究方向为视觉语言模型、持续学习和大模型强化学习。">
+  <meta name="description" content="秦孟鑫（Mengxin Qin）的个人学术主页。西安电子科技大学硕士研究生，研究方向为视觉语言模型、持续学习与终身学习。">
   <meta name="author" content="Mengxin Qin">
   <meta name="theme-color" content="#0f766e">
   <meta property="og:title" content="秦孟鑫 · 个人主页 | Mengxin Qin">
@@ -11,7 +11,8 @@
   <meta property="og:url" content="https://hmnzn.github.io/">
   <title>秦孟鑫 · 个人主页 | Mengxin Qin</title>
   <link rel="canonical" href="https://hmnzn.github.io/">
-  <link rel="icon" href="assets/monogram.png" type="image/png">
+  <link rel="icon" href="assets/optic.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/vendor/icons.css">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/preferences.js" defer></script>
 </head>
@@ -20,7 +21,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">
-        <img class="avatar" src="assets/monogram.png" alt="" width="36" height="36">
+        <img class="avatar" src="assets/optic.png" alt="" width="36" height="36">
         <span lang="zh-CN">秦孟鑫</span><span lang="en">Mengxin Qin</span>
         <span class="chip"><span lang="zh-CN">主页</span><span lang="en">Home</span></span>
       </a>
@@ -30,22 +31,27 @@
         <a href="#research"><span lang="zh-CN">学术研究</span><span lang="en">Research</span></a>
         <a href="#patents"><span lang="zh-CN">专利/软著</span><span lang="en">Patents &amp; Software</span></a>
         <a href="#awards"><span lang="zh-CN">获奖</span><span lang="en">Honors</span></a>
-        <button class="chip" id="language" type="button" aria-label="Switch to English" hidden>EN</button>
-        <button class="theme" id="theme" type="button" aria-pressed="false" hidden><span aria-hidden="true">☾</span><span lang="zh-CN">深色主题</span><span lang="en">Dark theme</span></button>
+        <a href="#contact"><span lang="zh-CN">联系</span><span lang="en">Contact</span></a>
+        <button class="chip" id="language" type="button" aria-label="Switch to English" hidden><i class="bi bi-translate" aria-hidden="true"></i><span id="language-label">中文</span></button>
+        <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="切换主题" hidden><i class="bi bi-moon-stars" aria-hidden="true"></i><span lang="zh-CN">主题</span><span lang="en">Theme</span></button>
       </nav>
     </div>
   </header>
 
   <div class="wrap layout">
     <aside class="card profile">
-      <img class="portrait" src="assets/monogram.png" alt="" width="168" height="168">
+      <img class="portrait" src="assets/profile.webp" alt="" width="168" height="168">
       <h1><span lang="zh-CN">秦孟鑫</span><span lang="en">Mengxin Qin</span></h1>
-      <p class="alternate"><span lang="zh-CN"><bdi lang="en-US">Mengxin Qin</bdi></span><span lang="en"><bdi lang="zh">秦孟鑫</bdi></span></p>
       <p class="muted"><span lang="zh-CN">硕士研究生 · 西安电子科技大学</span><span lang="en">Master’s student · Xidian University</span></p>
       <div class="actions">
-        <a class="chip" href="https://github.com/HMnZn">GitHub</a>
-        <a class="chip" href="assets/Mengxin-Qin-CV.pdf"><span lang="zh-CN">简历</span><span lang="en">CV</span> PDF</a>
+        <a class="chip" href="mailto:mengxinqin66@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> Gmail</a>
+        <a class="chip" href="mailto:1842657926@qq.com"><i class="bi bi-envelope" aria-hidden="true"></i> QQ Mail</a>
+        <a class="chip" href="https://github.com/HMnZn"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a class="chip" href="assets/Mengxin-Qin-CV.pdf"><i class="bi bi-file-earmark-person" aria-hidden="true"></i><span lang="zh-CN">简历</span><span lang="en">CV</span></a>
+        <a class="chip" href="dimoe-adapters/"><i class="bi bi-window" aria-hidden="true"></i> DIMoE-Adapters</a>
+        <a class="chip" href="https://arxiv.org/abs/2611.23865"><i class="bi bi-journal-text" aria-hidden="true"></i> CIRA-MoE</a>
       </div>
+      <button class="theme like" id="like" type="button" aria-pressed="false" title="点赞记录保存在此浏览器 / Saved in this browser" hidden><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><span id="like-count">0</span> Likes</button>
     </aside>
 
     <main id="main">
@@ -54,52 +60,77 @@
         <ul class="education">
           <li>
             <img src="assets/xidian.webp" alt="" width="28" height="28">
-            <span lang="zh-CN"><strong>硕士（保送）</strong> · 西安电子科技大学 · 电子科学与技术 · 2025.09 – 2028.06（预计）</span>
-            <span lang="en"><strong>Master’s (recommended admission)</strong> · Xidian University · Electronic Science and Technology · Sep 2025–Jun 2028 (expected)</span>
+            <span lang="zh-CN"><strong>硕士（保送）</strong> · 西安电子科技大学 · 电子工程学院 · 2025.09 – 2028.06（预计）</span>
+            <span lang="en"><strong>Master’s (recommended admission)</strong> · Xidian University · School of Electronic Engineering · Sep 2025–Jun 2028 (expected)</span>
           </li>
           <li>
             <img src="assets/xidian.webp" alt="" width="28" height="28">
-            <span lang="zh-CN"><strong>本科</strong> · 西安电子科技大学 · 电子信息工程 · 2021.09 – 2025.06</span>
-            <span lang="en"><strong>Bachelor’s</strong> · Xidian University · Electronic Information Engineering · Sep 2021–Jun 2025</span>
+            <span lang="zh-CN"><strong>本科</strong> · 西安电子科技大学 · 电子工程学院 · 2021.09 – 2025.06</span>
+            <span lang="en"><strong>Bachelor’s</strong> · Xidian University · School of Electronic Engineering · Sep 2021–Jun 2025</span>
           </li>
         </ul>
+        <p class="advisor"><span lang="zh-CN">导师 · <a href="https://web.xidian.edu.cn/chdeng/">邓成 教授</a></span><span lang="en">Advisor · <a href="https://web.xidian.edu.cn/chdeng/">Prof. Cheng Deng</a></span></p>
       </section>
 
       <section class="card section" id="interests">
         <h2><span lang="zh-CN">研究方向</span><span lang="en">Research Interests</span></h2>
-        <p><span lang="zh-CN">视觉语言模型、持续学习、参数高效微调、大模型强化学习</span><span lang="en">Vision–language models, continual learning, parameter-efficient fine-tuning, and reinforcement learning for LLMs</span></p>
+        <p><span lang="zh-CN">视觉语言模型、持续学习、终身学习</span><span lang="en">Vision–language models, continual learning, and lifelong learning</span></p>
       </section>
 
       <section class="card section" id="research">
         <h2><span lang="zh-CN">学术研究</span><span lang="en">Research</span></h2>
         <article class="paper" id="dimoe">
           <h3><a href="dimoe-adapters/">DIMoE-Adapters: Dynamic Expert Evolution for Continual Learning in Vision–Language Models</a></h3>
-          <p class="venue"><span lang="zh-CN">AAAI 2027（CCF-A）· 已录用 · 第一作者</span><span lang="en">AAAI 2027 (CCF-A) · Accepted · First author</span></p>
+          <p class="venue"><span lang="zh-CN">AAAI 2027（CCF-A）· 已录用 · 第一作者 · 主会录用率 13.2%</span><span lang="en">AAAI 2027 (CCF-A) · Accepted · First author · 13.2% main-track acceptance rate</span></p>
           <figure>
             <a href="assets/dimoe-framework.png">
-              <img src="assets/dimoe-framework.png" alt="DIMoE-Adapters architecture with self-calibrated expert evolution and prototype-guided selection" width="1559" height="756" loading="lazy">
+              <img src="assets/dimoe-framework.png" alt="DIMoE-Adapters architecture with self-calibrated expert evolution and prototype-guided selection" width="1395" height="678" loading="lazy">
             </a>
           </figure>
-          <div class="actions"><a class="chip" href="dimoe-adapters/"><span lang="zh-CN">项目主页</span><span lang="en">Project page</span></a><a class="chip" href="https://arxiv.org/abs/2605.07494">arXiv</a><a class="chip" href="https://arxiv.org/pdf/2605.07494">PDF</a></div>
+          <div class="actions">
+            <a class="chip" href="dimoe-adapters/"><i class="bi bi-window" aria-hidden="true"></i><span lang="zh-CN">项目主页</span><span lang="en">Project</span></a>
+            <a class="chip" href="assets/papers/AAAI27_DyMoE.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+            <a class="chip" href="dimoe-adapters/#bibtex"><i class="bi bi-clipboard" aria-hidden="true"></i> BibTeX</a>
+          </div>
         </article>
         <article class="paper" id="cira">
           <h3><a href="https://arxiv.org/abs/2611.23865">On Demand, Not Uniformity: Adaptive Expert Orchestration for Multimodal Continual Instruction Tuning</a></h3>
-          <p class="venue"><span lang="zh-CN">CIRA-MoE · arXiv 预印本 · 第一作者</span><span lang="en">CIRA-MoE · arXiv preprint · First author</span></p>
+          <p class="venue"><span lang="zh-CN">CIRA-MoE · 在审 · 第一作者</span><span lang="en">CIRA-MoE · Under review · First author</span></p>
           <figure>
             <a href="assets/cira-framework.webp">
               <img src="assets/cira-framework.webp" alt="CIRA-MoE framework for layer-wise expert injection and token-wise residual arbitration" width="1450" height="724" loading="lazy">
             </a>
           </figure>
-          <div class="actions"><a class="chip" href="https://arxiv.org/abs/2611.23865">arXiv</a><a class="chip" href="https://arxiv.org/pdf/2611.23865">PDF</a></div>
+          <div class="actions">
+            <a class="chip" href="https://arxiv.org/abs/2611.23865"><i class="bi bi-journal-text" aria-hidden="true"></i> arXiv</a>
+            <a class="chip" href="https://arxiv.org/pdf/2611.23865"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+            <a class="chip" href="https://arxiv.org/bibtex/2611.23865"><i class="bi bi-clipboard" aria-hidden="true"></i> BibTeX</a>
+          </div>
         </article>
+        <div class="gallery paper-covers">
+          <h3><span lang="zh-CN">论文封面展示</span><span lang="en">Paper Covers</span></h3>
+          <figure class="certificate">
+            <a href="assets/papers/AAAI27_DyMoE.pdf"><img src="assets/papers/dimoe-cover.webp" alt="First page of the DIMoE-Adapters AAAI 2027 paper" loading="lazy"></a>
+            <figcaption>DIMoE-Adapters</figcaption>
+          </figure>
+          <figure class="certificate">
+            <a href="https://arxiv.org/pdf/2611.23865"><img src="assets/papers/cira-cover.webp" alt="First page of the CIRA-MoE public preprint" loading="lazy"></a>
+            <figcaption>CIRA-MoE</figcaption>
+          </figure>
+          <div class="gallery-controls" hidden>
+            <button class="chip" type="button" data-step="-1"><i class="bi bi-chevron-left" aria-hidden="true"></i><span lang="zh-CN">上一张</span><span lang="en">Previous</span></button>
+            <span class="gallery-count" aria-live="polite"></span>
+            <button class="chip" type="button" data-step="1"><span lang="zh-CN">下一张</span><span lang="en">Next</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
       </section>
 
       <section class="card section" id="patents">
-        <h2><span lang="zh-CN">发明专利与软件著作权</span><span lang="en">Patents &amp; Software Copyright</span></h2>
+        <h2><span lang="zh-CN">发明专利与软件著作（节选）</span><span lang="en">Patents &amp; Software Copyright</span></h2>
         <div class="records">
           <article class="record">
             <h3><span lang="zh-CN">一种基于分布引导的大语言模型机器遗忘应用方法</span><span lang="en">Distribution-Guided Machine Unlearning for Large Language Models</span></h3>
-            <p class="venue"><span lang="zh-CN">发明专利申请 · 202610431273.4 · 已进入实质审查</span><span lang="en">Invention patent application · 202610431273.4 · Entered substantive examination</span></p>
+            <p class="venue"><span lang="zh-CN">CN122433799A · 发明专利申请 · 公开实审中 · 学生一作</span><span lang="en">CN122433799A · Invention patent application in substantive examination · First student inventor</span></p>
             <figure class="certificate">
               <a href="assets/certificates/patent-exam.webp">
                 <img src="assets/certificates/patent-exam.webp" alt="发明专利实质审查通知书节选 / Excerpt from the substantive examination notice" loading="lazy">
@@ -108,7 +139,7 @@
           </article>
           <article class="record">
             <h3><span lang="zh-CN">基于扩散模型的智能图像生成系统 V1.0</span><span lang="en">Diffusion-Based Intelligent Image Generation System V1.0</span></h3>
-            <p class="venue"><span lang="zh-CN">软件著作权已登记 · 2026SR0794792 · 著作权人：西安电子科技大学</span><span lang="en">Registered software copyright · 2026SR0794792 · Copyright holder: Xidian University</span></p>
+            <p class="venue"><span lang="zh-CN">2026SR0794792 · 软件著作权已登记 · 著作权人：西安电子科技大学</span><span lang="en">Registered software copyright · 2026SR0794792 · Copyright holder: Xidian University</span></p>
             <figure class="certificate">
               <a href="assets/certificates/software.webp">
                 <img src="assets/certificates/software.webp" alt="计算机软件著作权登记证书 / Software copyright registration certificate" loading="lazy">
@@ -119,7 +150,7 @@
       </section>
 
       <section class="card section" id="awards">
-        <h2><span lang="zh-CN">获奖</span><span lang="en">Honors</span></h2>
+        <h2><span lang="zh-CN">竞赛获奖（节选）</span><span lang="en">Awards (selected)</span></h2>
         <ul class="awards">
           <li><span lang="zh-CN">西安电子科技大学校级奖学金（2022–2025）</span><span lang="en">Xidian University scholarships (2022–2025)</span></li>
           <li><span lang="zh-CN">美国大学生数学建模竞赛 Honorable Mention（2023）</span><span lang="en">Honorable Mention, Mathematical Contest in Modeling (2023)</span></li>
@@ -147,6 +178,15 @@
             <button class="chip" type="button" data-step="1"><span lang="zh-CN">下一张</span><span lang="en">Next</span></button>
           </div>
         </div>
+      </section>
+
+      <section class="card section" id="contact">
+        <h2><span lang="zh-CN">联系方式</span><span lang="en">Contact</span></h2>
+        <ul class="contact">
+          <li><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:mengxinqin66@gmail.com">mengxinqin66@gmail.com</a><span aria-hidden="true">/</span><a href="mailto:1842657926@qq.com">1842657926@qq.com</a></li>
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i> <span lang="zh-CN">陕西省西安市 · 西安电子科技大学</span><span lang="en">Xi’an, Shaanxi · Xidian University</span></li>
+          <li><i class="bi bi-github" aria-hidden="true"></i> <a href="https://github.com/HMnZn">@HMnZn</a></li>
+        </ul>
       </section>
     </main>
   </div>

@@ -6,13 +6,13 @@ copyButton.hidden = false;
 copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(citation.textContent);
-    copyStatus.textContent = "已复制 BibTeX。";
+    copyStatus.textContent = "BibTeX copied.";
   } catch {
     const selection = window.getSelection();
     const range = document.createRange();
     range.selectNodeContents(citation);
     selection.removeAllRanges();
     selection.addRange(range);
-    copyStatus.textContent = "已选中文本，请手动复制。";
+    copyStatus.textContent = "Citation selected. Copy the highlighted text.";
   }
 });

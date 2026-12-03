@@ -8,14 +8,16 @@ let themeOverride;
 function showLanguage(language) {
   root.lang = language;
   const isChinese = language === "zh-CN";
-  languageToggle.textContent = isChinese ? "EN" : "中文";
+  document.querySelector("#language-label").textContent = isChinese ? "中文" : "EN";
   languageToggle.setAttribute("aria-label", isChinese ? "Switch to English" : "切换到中文");
+  themeToggle.setAttribute("aria-label", isChinese ? "切换主题" : "Toggle theme");
   document.title = isChinese ? "秦孟鑫 · 个人主页 | Mengxin Qin" : "Mengxin Qin · Academic Homepage";
 }
 
 function showTheme(dark) {
   root.dataset.theme = dark ? "dark" : "light";
   themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.querySelector(".bi").className = dark ? "bi bi-sun" : "bi bi-moon-stars";
 }
 
 function markSection() {
@@ -57,24 +59,50 @@ colorPreference.addEventListener("change", event => {
 });
 window.addEventListener("hashchange", markSection);
 
-const gallery = document.querySelector(".gallery");
-const certificates = Array.from(gallery.querySelectorAll("figure"));
-const controls = gallery.querySelector(".gallery-controls");
-const count = gallery.querySelector(".gallery-count");
-let currentCertificate = 0;
+document.querySelectorAll(".gallery").forEach(gallery => {
+  const certificates = Array.from(gallery.querySelectorAll("figure"));
+  const controls = gallery.querySelector(".gallery-controls");
+  const count = gallery.querySelector(".gallery-count");
+  let current = 0;
 
-function showCertificate() {
-  certificates.forEach((certificate, index) => {
-    certificate.hidden = index !== currentCertificate;
+  function showItem() {
+    certificates.forEach((certificate, index) => {
+      certificate.hidden = index !== current;
+    });
+    count.textContent = (current + 1) + " / " + certificates.length;
+  }
+
+  controls.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      current = (current + Number(button.dataset.step) + certificates.length) % certificates.length;
+      showItem();
+    });
   });
-  count.textContent = (currentCertificate + 1) + " / " + certificates.length;
+  showItem();
+  controls.hidden = false;
+});
+
+const like = document.querySelector("#like");
+let liked = false;
+try {
+  liked = localStorage.getItem("academic-homepage-like") === "1";
+} catch {
+  // The control remains usable for this visit when storage is disabled.
 }
 
-controls.querySelectorAll("button").forEach(button => {
-  button.addEventListener("click", () => {
-    currentCertificate = (currentCertificate + Number(button.dataset.step) + certificates.length) % certificates.length;
-    showCertificate();
-  });
+function showLike() {
+  like.setAttribute("aria-pressed", String(liked));
+  document.querySelector("#like-count").textContent = liked ? "1" : "0";
+}
+
+showLike();
+like.hidden = false;
+like.addEventListener("click", () => {
+  liked = !liked;
+  try {
+    localStorage.setItem("academic-homepage-like", liked ? "1" : "0");
+  } catch {
+    // Keep this visit's state when storage is disabled.
+  }
+  showLike();
 });
-showCertificate();
-controls.hidden = false;
